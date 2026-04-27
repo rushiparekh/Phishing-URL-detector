@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phishing URL Risk Detector</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header>
+    <div class="logo-block">
+      <h1>URL <span>Risk</span> Detector</h1>
+      <p>⚡ Phishing detection engine v2.0</p>
+    </div>
+    <div class="header-controls">
+      <button class="btn-ghost" onclick="toggleHistory()">📋 History</button>
+      <button class="dark-toggle" onclick="toggleDark()" title="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="input-row">
+      <input
+        class="url-input"
+        id="urlInput"
+        type="text"
+        placeholder="https://example.com/..."
+        onkeydown="if(event.key==='Enter') checkURL()"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="btn-check" onclick="checkURL()">Scan URL</button>
+    </div>
+
+    <div class="scanning-bar" id="scanBar"></div>
+    <div class="result-box" id="result"></div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <h3>📋 Scan History</h3>
+      <button class="btn-clear" onclick="clearHistory()">Clear all</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+
+  <p class="api-note">
+    <span><span class="pulse-dot"></span>Real API integration coming soon · Flask backend ready</span>
+  </p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
